@@ -1,0 +1,22 @@
+{
+  "modelName": "Faseeh VDzSL Prototype",
+  "version": "1.0",
+  "source": "164-image VDzSL sample",
+  "labels": [
+    "SALAM",
+    "THANK_YOU",
+    "YES",
+    "NO",
+    "PLEASE",
+    "WHERE",
+    "GOOD_MORNING",
+    "UNDERSTAND"
+  ],
+  "language": [
+    "ar",
+    "fr"
+  ],
+  "imageSize": 32,
+  "format": "fasih-prototype-model",
+  "note": "This is a local prototype classifier package, not an unmodified Teachable Machine export."
+}

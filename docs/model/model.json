@@ -1,0 +1,42 @@
+{
+  "format": "fasih-prototype-model",
+  "version": 1,
+  "modelName": "Faseeh VDzSL Prototype",
+  "input": {
+    "width": 32,
+    "height": 32,
+    "channels": 1,
+    "preprocessing": "grayscale z-score, center square crop"
+  },
+  "output": {
+    "labels": [
+      "SALAM",
+      "THANK_YOU",
+      "YES",
+      "NO",
+      "PLEASE",
+      "WHERE",
+      "GOOD_MORNING",
+      "UNDERSTAND"
+    ],
+    "method": "cosine similarity against class prototypes",
+    "confidence": "margin-based"
+  },
+  "weightsManifest": [
+    {
+      "paths": [
+        "weights.bin"
+      ],
+      "weights": [
+        {
+          "name": "class_prototypes",
+          "shape": [
+            8,
+            1024
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ]
+}
