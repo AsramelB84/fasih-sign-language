@@ -1,9 +1,9 @@
-# Faseeh model package
+# Teachable Machine export
 
-This directory contains the published Faseeh prototype package:
+This directory contains the original TensorFlow.js export produced by Teachable Machine Image Model:
 
-- `model.json`: package configuration and labels.
-- `metadata.json`: bilingual metadata and dataset information.
-- `weights.bin`: 32x32 grayscale class-prototype weights for the eight classes.
+- `model.json`
+- `metadata.json`
+- `weights.bin`
 
-The page at `docs/index.html` loads these three files with CORS over GitHub Pages. This is Faseeh's compact offline prototype format; it is **not** an unmodified TensorFlow.js/Teachable Machine export. A native Teachable Machine export can replace these files later while keeping this directory and public URL.
+The model was trained from the 8-class micro-project (2 images per class, 16 images total) to obtain a stable original export in the constrained browser environment. The full 164-image VDzSL dataset and project archive remain in the repository for continued training.

@@ -95,3 +95,7 @@ The current APK uses the offline `prototypes.json` prototype because the browser
 ## المستودع
 
 المستودع العام الرسمي للمشروع: https://github.com/AsramelB84/fasih-sign-language
+
+## Original Teachable Machine export
+
+The repository now includes the original TensorFlow.js export from Teachable Machine in `docs/model/` and the camera bridge page loads it from the same directory. The export is a deliberately small stable competition prototype trained on 16 images (two per class); the full 164-image archive remains available for later retraining.
