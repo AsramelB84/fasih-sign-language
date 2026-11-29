@@ -91,3 +91,7 @@ This repository is prepared for hosting the exported TensorFlow.js model. After 
 `https://asramelb84.github.io/fasih-sign-language/model/`
 
 The current APK uses the offline `prototypes.json` prototype because the browser file picker prevented completing the original Teachable Machine export.
+
+## المستودع
+
+المستودع العام الرسمي للمشروع: https://github.com/AsramelB84/fasih-sign-language
