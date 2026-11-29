@@ -1,0 +1,10 @@
+label,category,arabic_message,french_message,video_asset,review_status
+SALAM,تحية,السلام عليكم,Bonjour / Paix sur vous,salam.mp4,vdzsl_sample
+THANK_YOU,حوار,شكرًا,Merci,thank_you.mp4,vdzsl_sample
+YES,حوار,نعم,Oui,yes.mp4,vdzsl_sample
+NO,حوار,لا,Non,no.mp4,vdzsl_sample
+PLEASE,حوار,من فضلك,S’il vous plaît,please.mp4,vdzsl_sample
+WHERE,مساعدة,أين؟,Où ?,where.mp4,vdzsl_sample
+GOOD_MORNING,تحية,صباح الخير,Bonjour,good_morning.mp4,vdzsl_sample
+UNDERSTAND,حوار,أفهم,Je comprends,understand.mp4,vdzsl_sample
+UNKNOWN,نظام,غير معروف,Inconnu / aucun signe,,system_class

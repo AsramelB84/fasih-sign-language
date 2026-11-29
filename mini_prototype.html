@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فصيح | Faseeh</title>
+<style>
+:root{--navy:#102a43;--blue:#1677c8;--gold:#f3b51b;--bg:#f5f8fc;--card:#fff;--muted:#60758a;--green:#16845b;--red:#c94c4c}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(140deg,#eef7ff,#fdfbf2);font-family:Tahoma,"Segoe UI",sans-serif;color:var(--navy)}
+.app{max-width:980px;margin:auto;min-height:100vh;padding:18px}.top{background:linear-gradient(135deg,var(--navy),#185a94);color:#fff;border-radius:26px;padding:24px 26px;box-shadow:0 10px 28px #14385b25}.brand{display:flex;justify-content:space-between;gap:16px;align-items:center}.brand h1{margin:0;font-size:clamp(30px,6vw,52px)}.brand p{margin:6px 0 0;color:#d9efff;font-size:17px}.logo{width:68px;height:68px;border-radius:20px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:34px;font-weight:800}.language{display:flex;gap:8px;margin-top:18px}.language button,.nav button,.primary,.secondary,.phrase{border:0;border-radius:13px;padding:12px 16px;font:inherit;cursor:pointer}.language button{background:#ffffff22;color:#fff}.language button.active{background:var(--gold);color:var(--navy);font-weight:700}.nav{display:flex;gap:10px;margin:20px 0}.nav button{background:#e4eef8;color:var(--navy);font-weight:700}.nav button.active{background:var(--blue);color:#fff}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:var(--card);border:1px solid #dce8f2;border-radius:22px;padding:22px;box-shadow:0 8px 22px #1a497115}.card h2{margin-top:0;font-size:23px}.hint{color:var(--muted);line-height:1.8}.camera{min-height:280px;border:3px dashed #9bc4e3;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#d9f0ff,#f7fbff 58%);text-align:center;padding:20px}.camera .hand{font-size:76px}.primary{background:var(--blue);color:#fff;font-weight:700;margin-top:16px;width:100%}.secondary{background:#edf3f8;color:var(--navy);width:100%;margin-top:10px}.result{margin-top:18px;padding:16px;border-radius:15px;background:#f1f7fb;border-right:5px solid var(--blue);min-height:72px}.result.success{border-color:var(--green);background:#eefaf5}.result.retry{border-color:var(--red);background:#fff4f4}.confidence{font-size:14px;color:var(--muted);margin-top:5px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filters button{border:1px solid #cdddea;background:#fff;border-radius:10px;padding:8px 11px;cursor:pointer}.filters button.active{background:var(--navy);color:#fff}.phrases{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.phrase{text-align:right;background:#f6f9fc;border:1px solid #dfeaf2}.phrase:hover{border-color:var(--blue);background:#edf7ff}.phrase small{display:block;color:var(--muted);margin-top:5px}.notice{font-size:13px;color:#6d5a22;background:#fff7d8;border-radius:12px;padding:12px;line-height:1.7;margin-top:18px}.about{display:none}.about.show{display:block}.reply{display:none}.reply.show{display:block}.recognize.hide{display:none}@media(max-width:740px){.grid{grid-template-columns:1fr}.phrases{grid-template-columns:1fr}.brand{align-items:flex-start}.logo{width:54px;height:54px;font-size:27px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div><h1>فصيح</h1><p id="tagline">إشارة عربية، تواصل أقرب</p></div><div class="logo">ف</div></div><div class="language"><button id="arBtn" class="active">العربية</button><button id="frBtn">Français</button></div></header>
+<nav class="nav"><button id="recognizeTab" class="active">تعرّف على إشارة</button><button id="replyTab">اختر عبارة</button><button id="aboutTab">عن التطبيق</button></nav>
+<section id="recognize" class="recognize"><div class="grid"><div class="card"><h2 id="recognizeTitle">التعرّف على إشارة</h2><p class="hint" id="recognizeHint">ضع إشارة واحدة واضحة أمام الكاميرا، ثم اضغط «تحليل تجريبي».</p><div class="camera"><div><div class="hand">☝</div><strong id="cameraText">منطقة الكاميرا التجريبية</strong><div class="hint">سيتم ربطها بنموذج Teachable Machine لاحقًا</div></div></div><button class="primary" id="analyzeBtn">تحليل تجريبي</button><button class="secondary" id="retryBtn">إعادة المحاولة</button><div id="result" class="result"><strong id="resultText">لم يبدأ التحليل بعد</strong><div id="confidence" class="confidence"></div></div></div><div class="card"><h2 id="listTitle">الفئات الأساسية</h2><p class="hint" id="listHint">هذه هي النسخة الأولى المقترحة للمسابقة.</p><div class="filters"><button class="active" data-cat="all">الكل</button><button data-cat="تحية">تحية</button><button data-cat="حوار">حوار</button><button data-cat="مساعدة">مساعدة</button></div><div id="phrases" class="phrases"></div></div></div></section>
+<section id="reply" class="reply"><div class="card"><h2 id="replyTitle">اختيار عبارة للرد</h2><p class="hint" id="replyHint">اختر رسالة، وسيظهر مكان الفيديو الذي سنضيفه بعد تسجيل الإشارة المعتمدة.</p><div id="replyOutput" class="result"><strong id="selectedText">لم تختر عبارة بعد</strong><div id="selectedFr" class="confidence"></div></div><div id="replyPhrases" class="phrases"></div><button class="secondary" id="stopBtn">إيقاف العرض</button></div></section>
+<section id="about" class="about"><div class="card"><h2>عن فصيح</h2><p class="hint">فصيح نموذج أولي تعليمي يربط مجموعة محدودة من رسائل عربية بإشارات مرئية، مع إظهار المقابل الفرنسي عند الحاجة. لا يدّعي التطبيق ترجمة لغة الإشارة كاملة، وتبقى الإشارات والفيديوهات بحاجة إلى مراجعة محلية.</p><div class="notice">هذه نسخة عرض تجريبية. زر «تحليل تجريبي» يحاكي النتيجة مؤقتًا إلى أن نربط النموذج الحقيقي ونتحقق منه على هاتف.</div></div></section>
+<div class="notice">تنبيه: النموذج الأولي للمسابقة، وليس مترجمًا شاملًا ولا بديلًا عن مترجم لغة الإشارة.</div>
+</main>
+<script>
+const phrases=[
+ {id:'SALAM',cat:'تحية',ar:'السلام عليكم',fr:'Bonjour / Paix sur vous'},
+ {id:'THANK_YOU',cat:'تحية',ar:'شكرًا',fr:'Merci'},
+ {id:'YES',cat:'حوار',ar:'نعم',fr:'Oui'},
+ {id:'NO',cat:'حوار',ar:'لا',fr:'Non'},
+ {id:'PLEASE',cat:'تحية',ar:'من فضلك',fr:"S’il vous plaît"},
+ {id:'NEED_HELP',cat:'مساعدة',ar:'أحتاج مساعدة',fr:"J’ai besoin d’aide"},
+ {id:'REPEAT',cat:'حوار',ar:'أعد من فضلك',fr:'Répétez, s’il vous plaît'},
+ {id:'UNKNOWN',cat:'نظام',ar:'غير معروف',fr:'Inconnu / aucun signe'}
+];
+let lang='ar', currentCat='all';
+const $=id=>document.getElementById(id);
+function text(p){return lang==='ar'?p.ar:p.fr}
+function render(){
+ $('phrases').innerHTML=phrases.filter(p=>currentCat==='all'||p.cat===currentCat).map(p=>`<button class="phrase" data-id="${p.id}">${text(p)}<small>${lang==='ar'?p.fr:p.ar}</small></button>`).join('');
+ $('replyPhrases').innerHTML=phrases.filter(p=>p.id!=='UNKNOWN').map(p=>`<button class="phrase" data-reply="${p.id}">${text(p)}<small>${lang==='ar'?p.fr:p.ar}</small></button>`).join('');
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>simulate(b.dataset.id));
+ document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>selectReply(b.dataset.reply));
+}
+function simulate(id){let p=phrases.find(x=>x.id===id)||phrases[7]; let confidence=p.id==='UNKNOWN'?0.42:(0.82+Math.random()*.15); $('result').className='result '+(confidence>=.75&&p.id!=='UNKNOWN'?'success':'retry'); $('resultText').textContent=confidence>=.75&&p.id!=='UNKNOWN'?text(p): (lang==='ar'?'لم أتعرف بوضوح، أعد المحاولة':'Je n’ai pas reconnu clairement, réessayez'); $('confidence').textContent=lang==='ar'?`الثقة التجريبية: ${Math.round(confidence*100)}%`:`Confiance de démonstration : ${Math.round(confidence*100)}%`;}
+function selectReply(id){let p=phrases.find(x=>x.id===id);$('selectedText').textContent=text(p);$('selectedFr').textContent=lang==='ar'?p.fr:p.ar;}
+$('analyzeBtn').onclick=()=>simulate(phrases[Math.floor(Math.random()*7)].id);
+$('retryBtn').onclick=()=>{$('result').className='result';$('resultText').textContent=lang==='ar'?'جاهز للمحاولة من جديد':'Prêt à réessayer';$('confidence').textContent=''};
+$('arBtn').onclick=()=>{lang='ar';$('arBtn').classList.add('active');$('frBtn').classList.remove('active');document.documentElement.lang='ar';document.documentElement.dir='rtl';render()};
+$('frBtn').onclick=()=>{lang='fr';$('frBtn').classList.add('active');$('arBtn').classList.remove('active');document.documentElement.lang='fr';document.documentElement.dir='ltr';render()};
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentCat=b.dataset.cat;render()});
+function tab(which){['recognize','reply','about'].forEach(x=>$(x).classList.toggle('show',x===which));$('recognize').classList.toggle('hide',which!=='recognize');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));$(which+'Tab').classList.add('active')}
+$('recognizeTab').onclick=()=>tab('recognize');$('replyTab').onclick=()=>tab('reply');$('aboutTab').onclick=()=>tab('about');$('stopBtn').onclick=()=>{$('selectedText').textContent=lang==='ar'?'تم إيقاف العرض':'Lecture arrêtée';$('selectedFr').textContent=''};
+render();
+</script>
+</body>
+</html>

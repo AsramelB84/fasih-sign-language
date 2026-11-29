@@ -1,0 +1,6 @@
+fasih_android/.gradle/
+fasih_android/build/
+fasih_android/app/build/
+fasih_android/local.properties
+*.iml
+.DS_Store
