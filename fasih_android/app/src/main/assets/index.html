@@ -14,8 +14,8 @@ body{margin:0;background:#f5f8fc;color:#102a43;font-family:Tahoma,Arial,sans-ser
 <div id="result"><strong id="text">اضغط «تشغيل الكاميرا» للبدء</strong><div id="conf" class="small"></div></div>
 <div class="notice">النتيجة تجريبية. عند انخفاض الثقة أو ظهور فئة UNKNOWN سيطلب التطبيق إعادة المحاولة.</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js" integrity="sha384-xc4sZTUOM2obsQR75Be0zGbt7Gb6mOVFJN4yBm30Xn0YQLDWIY+yrtFmLmIank6w" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js" integrity="sha384-4Q4fzaRr/bPyBiOertaWuZ8Zn987vAWqtNLbL6h+tf/Y+flpirtyqFTd7q9ELxjS" crossorigin="anonymous"></script>
 <script>
 const labels={
  SALAM:['السلام عليكم','Bonjour / Paix sur vous'],THANK_YOU:['شكرًا','Merci'],YES:['نعم','Oui'],NO:['لا','Non'],PLEASE:['من فضلك','S’il vous plaît'],WHERE:['أين؟','Où ?'],GOOD_MORNING:['صباح الخير','Bonjour'],UNDERSTAND:['أفهم','Je comprends'],UNKNOWN:['غير معروف','Inconnu / aucun signe']
