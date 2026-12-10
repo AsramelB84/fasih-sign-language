@@ -1,8 +1,10 @@
 from pathlib import Path
 import json, struct, shutil
-root=Path('/home/ubuntu/waselni_project')
+root=Path(__file__).resolve().parent
 source=root/'fasih_android/app/src/main/assets/model/prototypes.json'
 out=root/'docs/model'; out.mkdir(parents=True,exist_ok=True)
+if not source.exists():
+    raise SystemExit('missing source: %s - export prototypes.json from Teachable Machine into fasih_android/app/src/main/assets/model/ first' % source)
 data=json.loads(source.read_text())
 labels=data['labels']; protos=data['prototypes']; size=data['size']
 # Store prototypes as a deterministic binary weight tensor [classes, pixels].
