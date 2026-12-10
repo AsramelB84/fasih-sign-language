@@ -20,7 +20,7 @@ body{margin:0;background:#f5f8fc;color:#102a43;font-family:Tahoma,Arial,sans-ser
 const labels={
  SALAM:['السلام عليكم','Bonjour / Paix sur vous'],THANK_YOU:['شكرًا','Merci'],YES:['نعم','Oui'],NO:['لا','Non'],PLEASE:['من فضلك','S’il vous plaît'],WHERE:['أين؟','Où ?'],GOOD_MORNING:['صباح الخير','Bonjour'],UNDERSTAND:['أفهم','Je comprends'],UNKNOWN:['غير معروف','Inconnu / aucun signe']
 };
-let model=null,stream=null,running=false,fr=false,modelBase=new URLSearchParams(location.search).get('model')||'model/';
+let model=null,stream=null,running=false,fr=false,modelBase=(m=>/^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\/?$/.test(m)&&!m.includes('..')?m:'model/')(new URLSearchParams(location.search).get('model')||'model/');
 const $=id=>document.getElementById(id);
 function send(payload){try{if(window.AppInventor&&window.AppInventor.setWebViewString)window.AppInventor.setWebViewString(JSON.stringify(payload));}catch(e){}}
 function normalize(s){return String(s).trim().toUpperCase().replace(/[^A-Z0-9_]/g,'_')}
