@@ -65,6 +65,8 @@ jobs:
             || echo "note: no literal RESOURCE_* string (constant may be resolved at runtime)"
           echo "== bundled page and model =="
           unzip -l "$APK" | grep -E 'assets/index.html|assets/model/'
+          echo "== assets served over the internal https origin =="
+          grep -a -l 'appassets.androidplatform.net' /tmp/dex/classes*.dex
           echo "ALL CAMERA CHECKS PASSED"
 
       - name: Publish the rebuilt APK into apk/ on the default branch
