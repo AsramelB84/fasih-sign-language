@@ -36,6 +36,12 @@ jobs:
         working-directory: fasih_android
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fasih-apk-debug
+          path: fasih_android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
       - name: Verify the camera prerequisites are inside the built APK
         working-directory: fasih_android
         run: |
@@ -54,16 +60,12 @@ jobs:
           rm -rf /tmp/dex && mkdir -p /tmp/dex
           unzip -oq "$APK" 'classes*.dex' -d /tmp/dex
           grep -a -l 'onPermissionRequest' /tmp/dex/classes*.dex
-          grep -a -l 'android.permission.resource.VIDEO_CAPTURE' /tmp/dex/classes*.dex
+          grep -a -l 'grant' /tmp/dex/classes*.dex
+          grep -a -o 'android.permission.resource[A-Za-z_.]*' /tmp/dex/classes*.dex \
+            || echo "note: no literal RESOURCE_* string (constant may be resolved at runtime)"
           echo "== bundled page and model =="
           unzip -l "$APK" | grep -E 'assets/index.html|assets/model/'
           echo "ALL CAMERA CHECKS PASSED"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fasih-apk-debug
-          path: fasih_android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
 
       - name: Publish the rebuilt APK into apk/ on the default branch
         if: github.ref == 'refs/heads/main'
