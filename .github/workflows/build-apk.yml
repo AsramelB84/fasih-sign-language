@@ -1,0 +1,96 @@
+name: Build Fasih Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'fasih_android/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build debug APK
+        working-directory: fasih_android
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify the camera prerequisites are inside the built APK
+        working-directory: fasih_android
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "== permissions in $APK (using $BT) =="
+          PERMS=$("$BT/aapt2" dump permissions "$APK" 2>/dev/null \
+            || "$BT/aapt" dump permissions "$APK" 2>/dev/null \
+            || "$BT/aapt2" dump badging "$APK")
+          echo "$PERMS"
+          echo "$PERMS" | grep -q 'android.permission.CAMERA'
+          echo "$PERMS" | grep -q 'android.permission.INTERNET'
+          echo "== WebView camera grant in DEX =="
+          rm -rf /tmp/dex && mkdir -p /tmp/dex
+          unzip -oq "$APK" 'classes*.dex' -d /tmp/dex
+          grep -a -l 'onPermissionRequest' /tmp/dex/classes*.dex
+          grep -a -l 'android.permission.resource.VIDEO_CAPTURE' /tmp/dex/classes*.dex
+          echo "== bundled page and model =="
+          unzip -l "$APK" | grep -E 'assets/index.html|assets/model/'
+          echo "ALL CAMERA CHECKS PASSED"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fasih-apk-debug
+          path: fasih_android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish the rebuilt APK into apk/ on the default branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          SRC=fasih_android/app/build/outputs/apk/debug/app-debug.apk
+          DST=apk/fasih-teachable-model-debug.apk
+          if cmp -s "$SRC" "$DST"; then
+            echo "APK unchanged, nothing to publish."
+            exit 0
+          fi
+          git fetch origin main
+          git checkout -B main origin/main
+          cp "$SRC" "$DST"
+          git add "$DST"
+          if git diff --cached --quiet; then
+            echo "No difference to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(apk): rebuild fasih-teachable-model-debug.apk from current source [skip ci]
+
+          The committed APK predated the INTERNET permission and the WebView
+          onPermissionRequest grant, so the camera could never open on a device.
+          Rebuilt from the fixed source by the build-apk workflow.
+
+          إعادة بناء APK من الشيفرة المُصلَحة لأن النسخة المودعة سبقت إصلاح إذن
+          الإنترنت ومنح الكاميرا داخل WebView، فلم تكن الكاميرا تُفتح على الجهاز."
+          git push origin HEAD:main
