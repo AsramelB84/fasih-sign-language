@@ -32,8 +32,27 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Restore the stable signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.FASIH_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "FASIH_KEYSTORE_BASE64 is not set - falling back to the ephemeral CI debug key."
+            exit 0
+          fi
+          KEYDIR="$RUNNER_TEMP/fasih-signing"
+          mkdir -p "$KEYDIR"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYDIR/fasih-release.p12"
+          echo "FASIH_STORE_FILE=$KEYDIR/fasih-release.p12" >> "$GITHUB_ENV"
+          echo "Stable signing key restored."
+
       - name: Build debug APK
         working-directory: fasih_android
+        env:
+          FASIH_STORE_PASSWORD: ${{ secrets.FASIH_KEYSTORE_PASSWORD }}
+          FASIH_KEY_ALIAS: ${{ secrets.FASIH_KEY_ALIAS }}
+          FASIH_KEY_PASSWORD: ${{ secrets.FASIH_KEY_PASSWORD }}
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
@@ -44,6 +63,8 @@ jobs:
 
       - name: Verify the camera prerequisites are inside the built APK
         working-directory: fasih_android
+        env:
+          FASIH_STORE_PASSWORD: ${{ secrets.FASIH_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           APK=app/build/outputs/apk/debug/app-debug.apk
@@ -63,10 +84,32 @@ jobs:
           grep -a -l 'grant' /tmp/dex/classes*.dex
           grep -a -o 'android.permission.resource[A-Za-z_.]*' /tmp/dex/classes*.dex \
             || echo "note: no literal RESOURCE_* string (constant may be resolved at runtime)"
-          echo "== bundled page and model =="
-          unzip -l "$APK" | grep -E 'assets/index.html|assets/model/'
+          echo "== bundled page, model and offline libraries =="
+          unzip -l "$APK" | grep -E 'assets/index.html|assets/model/|assets/vendor/'
+          rm -rf /tmp/bundled && mkdir -p /tmp/bundled
+          unzip -oq "$APK" 'assets/index.html' 'assets/vendor/*.js' -d /tmp/bundled
+          test -s /tmp/bundled/assets/vendor/tf.min.js
+          test -s /tmp/bundled/assets/vendor/teachablemachine-image.min.js
+          sha256sum /tmp/bundled/assets/vendor/*.js
+          grep -c 'vendor/tf.min.js' /tmp/bundled/assets/index.html
+          grep -c 'vendor/teachablemachine-image.min.js' /tmp/bundled/assets/index.html
           echo "== assets served over the internal https origin =="
           grep -a -l 'appassets.androidplatform.net' /tmp/dex/classes*.dex
+          echo "== signing =="
+          "$BT/apksigner" verify --print-certs --verbose "$APK" | sed -n '1,10p'
+          if [ -n "${FASIH_STORE_FILE:-}" ]; then
+            APK_FP=$("$BT/apksigner" verify --print-certs "$APK" \
+              | grep -m1 'SHA-256 digest' | awk '{print toupper($NF)}')
+            KEY_FP=$(keytool -list -v -keystore "$FASIH_STORE_FILE" -storetype PKCS12 \
+              -storepass "$FASIH_STORE_PASSWORD" | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' | tr -d ':')
+            echo "apk fingerprint=$APK_FP"
+            echo "key fingerprint=$KEY_FP"
+            test -n "$APK_FP"
+            test "$APK_FP" = "$KEY_FP"
+            echo "Signed with the stable key: updates install over the previous version."
+          else
+            echo "note: signed with the ephemeral debug key, users must uninstall before updating."
+          fi
           echo "ALL CAMERA CHECKS PASSED"
 
       - name: Publish the rebuilt APK into apk/ on the default branch
@@ -91,10 +134,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "build(apk): rebuild fasih-teachable-model-debug.apk from current source [skip ci]
 
-          The committed APK predated the INTERNET permission and the WebView
-          onPermissionRequest grant, so the camera could never open on a device.
-          Rebuilt from the fixed source by the build-apk workflow.
+          Picks up the bundled TensorFlow.js / Teachable Machine copies so the
+          recognition works without internet, and signs with the stable key so
+          future updates install over the previous version.
 
-          إعادة بناء APK من الشيفرة المُصلَحة لأن النسخة المودعة سبقت إصلاح إذن
-          الإنترنت ومنح الكاميرا داخل WebView، فلم تكن الكاميرا تُفتح على الجهاز."
+          تضمين نسختَي TensorFlow.js وTeachable Machine داخل التطبيق ليعمل دون
+          إنترنت، والتوقيع بمفتاح ثابت حتى تُثبَّت التحديثات القادمة فوق النسخة
+          السابقة دون حذفها."
           git push origin HEAD:main

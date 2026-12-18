@@ -1,5 +1,17 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.fasih.app'; compileSdk 35
- defaultConfig { applicationId 'com.fasih.app'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' }
+ defaultConfig { applicationId 'com.fasih.app'; minSdk 23; targetSdk 35; versionCode 2; versionName '1.1' }
+ signingConfigs {
+  debug {
+   def store = providers.gradleProperty('fasihStoreFile').orNull ?: System.getenv('FASIH_STORE_FILE')
+   if (store) {
+    storeFile file(store)
+    storePassword providers.gradleProperty('fasihStorePassword').orNull ?: System.getenv('FASIH_STORE_PASSWORD')
+    keyAlias providers.gradleProperty('fasihKeyAlias').orNull ?: System.getenv('FASIH_KEY_ALIAS')
+    keyPassword providers.gradleProperty('fasihKeyPassword').orNull ?: System.getenv('FASIH_KEY_PASSWORD')
+    storeType 'PKCS12'
+   }
+  }
+ }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
