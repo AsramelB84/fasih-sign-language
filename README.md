@@ -99,3 +99,15 @@ The current APK uses the offline `prototypes.json` prototype because the browser
 ## Original Teachable Machine export
 
 The repository now includes the original TensorFlow.js export from Teachable Machine in `docs/model/` and the camera bridge page loads it from the same directory. The export is a deliberately small stable competition prototype trained on 16 images (two per class); the full 164-image archive remains available for later retraining.
+
+## حالة النسخة الحالية (18 ديسمبر 2026)
+
+- التطبيق/android في `fasih_android/` يعمل فعليًا على الجهاز: صفحة الربط تُفتح داخل WebView عبر أصل https داخلي (`WebViewAssetLoader`)، وتطلب إذن الكاميرا قبل التحميل، وتمنح `RESOURCE_VIDEO_CAPTURE` داخل WebView.
+- التعرف يعمل **دون إنترنت**: نسختا `tf.min.js` و`teachablemachine-image.min.js` مضمّنتان في `assets/vendor/` كبديل عن روابط CDN المثبتة ببصمة SRI.
+- زر «تدوير» يعالج انقلاب الصورة على بعض الأجهزة (0/90/180/270) ويُحفظ الاختيار على الجهاز، ويتغذى النموذج من اللوحة المصححة نفسها.
+- التوقيع بمفتاح ثابت (PKCS12 محفوظ في أسرار المستودع، لا داخل الشيفرة)، لذا تُثبَّت التحديثات فوق النسخة السابقة دون حذفها.
+- الهوية مجسّدة في الواجهة: الشعار المعتمد `fasih_logo.png` والشعار اللفظي «إشارة عربية، تواصل أقرب» وقسم «عن التطبيق والعبارات المعتمدة» بالعبارات العشرين وفئاتها الأربع وتنبيه النموذج الأولي.
+- البناء والنشر آليان عبر `.github/workflows/build-apk.yml`، والنسخة القابلة للتثبيت في:
+  `apk/fasih-teachable-model-debug.apk`
+  أو مباشرة: https://github.com/AsramelB84/fasih-sign-language/raw/main/apk/fasih-teachable-model-debug.apk
+- تبقى الفئات الثماني موسومة «تجريبية» حتى يراجعها مستخدمو لغة الإشارة الجزائرية، وفق المبدأ الأخلاقي أعلاه.
