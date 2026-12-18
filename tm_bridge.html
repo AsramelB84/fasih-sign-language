@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فصيح — التعرف بالكاميرا</title>
 <style>
-body{margin:0;background:#f5f8fc;color:#102a43;font-family:Tahoma,Arial,sans-serif;padding:14px}main{max-width:560px;margin:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 5px 18px #102a431c}h1{margin:0 0 5px;text-align:center}#logo{width:76px;height:76px;display:block;margin:2px auto 8px;border-radius:20px}#slogan{margin:0 0 10px;text-align:center;color:#1677c8;font-weight:700}p{color:#60758a;line-height:1.7}.stage{position:relative;width:100%;max-width:420px;margin:12px auto;background:#eaf4fc;border-radius:16px;overflow:hidden}#camera{position:absolute;top:50%;left:50%;background:#000}#mc{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:12px 15px;font:inherit;cursor:pointer;background:#1677c8;color:#fff;font-weight:700}button.secondary{background:#e8f0f7;color:#102a43}#result{margin-top:14px;border-right:5px solid #1677c8;background:#f1f7fb;border-radius:12px;padding:13px;min-height:52px}.ok{border-color:#16845b!important;background:#eefaf5!important}.retry{border-color:#c94c4c!important;background:#fff4f4!important}.small{font-size:13px;color:#6d7e8d}.notice{background:#fff7d8;color:#6d5a22;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;line-height:1.6}details{margin-top:12px;background:#f1f7fb;border-radius:12px;padding:10px 13px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;line-height:1.7}
+body{margin:0;background:#f5f8fc;color:#102a43;font-family:Tahoma,Arial,sans-serif;padding:14px}main{max-width:560px;margin:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 5px 18px #102a431c}h1{margin:0 0 5px;text-align:center}#logo{width:76px;height:76px;display:block;margin:2px auto 8px;border-radius:20px}#slogan{margin:0 0 10px;text-align:center;color:#1677c8;font-weight:700}p{color:#60758a;line-height:1.7}.stage{position:relative;width:100%;max-width:420px;margin:12px auto;background:#eaf4fc;border-radius:16px;overflow:hidden}#camera{position:absolute;top:50%;left:50%;background:#000}#mc{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:12px 15px;font:inherit;cursor:pointer;background:#1677c8;color:#fff;font-weight:700}button.secondary{background:#e8f0f7;color:#102a43}#result{margin-top:14px;border-right:5px solid #1677c8;background:#f1f7fb;border-radius:12px;padding:13px;min-height:52px}.ok{border-color:#16845b!important;background:#eefaf5!important}.retry{border-color:#c94c4c!important;background:#fff4f4!important}.small{font-size:13px;color:#6d7e8d}.notice{background:#fff7d8;color:#6d5a22;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;line-height:1.6}details{margin-top:12px;background:#f1f7fb;border-radius:12px;padding:10px 13px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;line-height:1.7}.book h3{margin:10px 0 0;font-size:14px;color:#1677c8}.book ul{margin:6px 0 0;padding-right:18px}.book li{margin:4px 0;line-height:1.6}.cam{background:#eefaf5;color:#16845b;border-radius:8px;padding:1px 7px;font-size:12px;margin-right:6px;white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -15,8 +15,38 @@ body{margin:0;background:#f5f8fc;color:#102a43;font-family:Tahoma,Arial,sans-ser
 <div class="notice">النتيجة تجريبية. عند انخفاض الثقة أو ظهور فئة UNKNOWN سيطلب التطبيق إعادة المحاولة. إذا ظهرت الصورة مقلوبة فاضغط «تدوير» حتى تستقيم، وسيُحفظ اختيارك.</div>
 <details id="about"><summary>عن التطبيق والعبارات المعتمدة</summary>
 <p>فصيح مشروع تربوي وتقني يقرّب التواصل ويعزّز حضور اللغة العربية لدى الناشئة من الصم وضعاف السمع، عبر عبارات عربية قصيرة مرتبطة بإشارات محلية يراجعها مستخدمو لغة الإشارة الجزائرية، مع مقابل فرنسي اختياري يلائم السياق الجزائري.</p>
-<p class="small">يتعرف التطبيق حاليًا عبر الكاميرا على ثماني إشارات: السلام عليكم، شكرًا، نعم، لا، من فضلك، أين؟، صباح الخير، أفهم.</p>
-<p class="small">النطاق المعتمد للنسخة الكاملة عشرون عبارة: التحية والتواصل (السلام عليكم، وعليكم السلام، صباح الخير، مساء الخير، إلى اللقاء، شكرًا، عفوًا، من فضلك)، الحوار والفهم (نعم، لا، لم أفهم، أعد من فضلك، هل تفهم؟، ما اسمك؟، اسمي…)، المساعدة والاحتياجات (أحتاج مساعدة، أين؟، انتظر من فضلك)، المدرسة والهوية العربية (أريد أن أتعلم، اللغة العربية جميلة).</p>
+<div class="book">
+<h3>التحية والتواصل</h3><ul>
+<li>السلام عليكم — Bonjour / Paix sur vous <span class="cam">تُعرف بالكاميرا</span></li>
+<li>وعليكم السلام — Et paix sur vous aussi</li>
+<li>صباح الخير — Bonjour <span class="cam">تُعرف بالكاميرا</span></li>
+<li>مساء الخير — Bonsoir</li>
+<li>إلى اللقاء — Au revoir</li>
+<li>شكرًا — Merci <span class="cam">تُعرف بالكاميرا</span></li>
+<li>عفوًا — De rien</li>
+<li>من فضلك — S’il vous plaît <span class="cam">تُعرف بالكاميرا</span></li>
+</ul>
+<h3>الحوار والفهم</h3><ul>
+<li>نعم — Oui <span class="cam">تُعرف بالكاميرا</span></li>
+<li>لا — Non <span class="cam">تُعرف بالكاميرا</span></li>
+<li>لم أفهم — Je n’ai pas compris</li>
+<li>أعد من فضلك — Répétez, s’il vous plaît</li>
+<li>هل تفهم؟ — Comprenez-vous ?</li>
+<li>ما اسمك؟ — Comment vous appelez-vous ?</li>
+<li>اسمي… — Je m’appelle…</li>
+<li>أفهم — Je comprends <span class="cam">تُعرف بالكاميرا</span></li>
+</ul>
+<h3>المساعدة والاحتياجات</h3><ul>
+<li>أحتاج مساعدة — J’ai besoin d’aide</li>
+<li>أين؟ — Où ? <span class="cam">تُعرف بالكاميرا</span></li>
+<li>انتظر من فضلك — Attendez, s’il vous plaît</li>
+</ul>
+<h3>المدرسة والهوية العربية</h3><ul>
+<li>أريد أن أتعلم — Je veux apprendre</li>
+<li>اللغة العربية جميلة — La langue arabe est belle</li>
+</ul>
+<p class="small">العبارات الموسومة تطابق فئات labels.csv المعتمدة في النموذج الحالي، والصياغة الفرنسية للعبارات غير الموسومة مقترحة وفق مبدأ المشروع «نفس العبارات في اللغة الفرنسية» وتبقى قيد مراجعة مستخدمي لغة الإشارة الجزائرية.</p>
+</div>
 <p class="small">فصيح نموذج أولي محدود وليس مترجمًا شاملًا ولا بديلًا عن مترجم محترف، وتبقى كل فئة موسومة «تجريبية» حتى يراجعها مستخدمو لغة الإشارة الجزائرية أو مختص.</p>
 </details>
 </main>
